@@ -43,6 +43,20 @@ Every decision (paid, held, refused, dry run) is written to a sha256-chained led
   freelancer for real work (see below), not a test transfer.
 - Every transaction carries the ERC-8021 tag `altana,celo_6bce1fd61389` (Altana `appCode`).
 
+## How a payout reaches the chain (relay setup)
+
+The agent never holds a funded EOA. Every action is an Altana `execute` from the owner's EIP-7702 smart wallet, signed by the agent's
+session key and submitted by Altana's relay, which takes its fee in CELO or a listed stablecoin from the wallet. Signers and authorisers:
+the owner's admin key signs only the session grant and revoke; the session key signs each payout batch; the relay submits it. Each
+transaction carries the ERC-8021 tag `altana,celo_6bce1fd61389`. The wallet registers its agent identity in Celo's ERC-8004 registry
+after its first confirmed action (Altana `agentIdentity`: name "Payroll Tab", this repository as the endpoint).
+
+## How payees are onboarded
+
+A payee (a freelancer, staff member or supplier) gives the owner a Celo address they already control and the currency they want.
+Payroll Tab never creates, holds or funds payee wallets. The owner adds the payee with `payroll-tab payee <name> <address> <token>`;
+the address waits out the payee hold before the first payout, and any later change of address restarts the hold.
+
 ## What it costs (no hidden margin)
 
 | Item | Who charges it | Amount |
