@@ -3,7 +3,7 @@
 **Let your AI agent pay the people you work with, in their own currency, from a wallet it can't empty.**
 
 How one payout runs: the owner approves an invoice for 15 USD to a payee who chose cNGN. The agent asks Textile for a quote
-(15 USDT bought about 21,600 cNGN in our live price check on 26 Nov), checks it, and sends one batch that swaps and pays the payee's
+(our live price check on 26 Nov: 10 USDT quoted 14,385.59 cNGN), checks it, and sends one batch that swaps and pays the payee's
 wallet. If the payee's address on file changes, the next payout is held until the owner looks, and the agent can never spend more than
 the daily cap set on chain.
 
