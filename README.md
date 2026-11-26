@@ -1,6 +1,10 @@
 # Payroll Tab
 
-**An agent that pays freelancers in their own stablecoin on Celo, from a wallet it can't empty.**
+**Let your AI agent pay the people you work with, in their own currency, from a wallet it can't empty.**
+
+Example (illustrative): you hire a designer in Lagos for a logo at 15 USD. When you accept the work, the agent converts 15 USDT
+to cNGN on Celo and pays the designer's wallet in one transaction, about 21,600 cNGN at the 26 Nov rate. If an email later asks
+to "pay my new wallet", the payout is held until you look, and the agent can never spend more than the daily cap you set on chain.
 
 A client pays in USDT. The agent converts on [Textile FX](https://fx-docs.textilecredit.com) and pays each freelancer in the
 stablecoin they live in (cNGN, wBRL, wARS, wMXN, wCOP, IDRX), in one transaction. It acts from a non-custodial
@@ -38,6 +42,26 @@ Every decision (paid, held, refused, dry run) is written to a sha256-chained led
 - Not yet run: the session grant and a mainnet payout. Textile has no Celo testnet, so the first real payout is on mainnet, to a real
   freelancer for real work (see below), not a test transfer.
 - Every transaction carries the ERC-8021 tag `altana,celo_6bce1fd61389` (Altana `appCode`).
+
+## What it costs (no hidden margin)
+
+| Item | Who charges it | Amount |
+|---|---|---|
+| Payroll Tab | us | nothing: no fee, no spread, open source |
+| FX conversion | Textile FX makers | the quoted spread, shown before anything is signed (`npm run payout -- quote 15 cNGN`); the agent refuses a firm quote more than 1% worse than the preview |
+| Textile protocol fee | Textile FX | 0.02% (2 bps) taker fee on Celo, per its address book |
+| Network / relay fee | Altana relay | a few cents, paid in CELO or a listed stablecoin |
+| Minimum size | Textile FX | about 1 USD per conversion on mainnet (corridor floor) |
+Limits are yours: per-payout cap, daily cap and payee list in the agent; a USDT daily spend cap, call allowlist and expiry on chain.
+
+## Compliance stance (what this is, and what it is not)
+
+- Payroll Tab is non-custodial software you run yourself. Your funds stay in your own Altana smart wallet; we never hold them.
+- It moves stablecoins between wallets on Celo. It does not off-ramp to bank accounts, so it does not handle fiat.
+- It does no KYC, AML screening or sanctions screening of payees. If you pay people in a regulated context, you remain responsible
+  for those checks. Sanctions screening of payee addresses is a planned addition, not a feature today.
+- There is no legal entity offering this as a service. It is open-source tooling from Swift Bot Labs, under the MIT licence.
+- No third-party audit. The code has 34 tests, the safety checks are listed above, and SECURITY notes live in this README.
 
 ## Use
 
