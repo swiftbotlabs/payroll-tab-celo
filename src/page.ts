@@ -17,7 +17,7 @@ const rows = L.lines().reverse().map((e) => {
   const t = PAYOUT_TOKENS[e.token];
   const got = e.buyAmount && t ? `${fromUnits(BigInt(e.buyAmount), t.decimals)} ${t.symbol}` : "";
   const tx = e.tx ? `<a href="https://celoscan.io/tx/${esc(e.tx)}">${esc(e.tx.slice(0, 10))}…</a>` : "";
-  return `<tr class="${esc(e.decision)}"><td>${e.seq}</td><td>${esc(e.at.slice(0, 16).replace("T", " "))}</td><td>${esc(e.payoutId)}</td><td>${esc(e.payee)}</td>` +
+  return `<tr class="${esc(e.decision)}"><td>${e.seq}</td><td>${esc(e.at.slice(0, 16).replace("T", " "))}</td><td>${esc(e.payoutId)}</td><td>${esc(e.payee)}${e.to ? ` <code>${esc(e.to.slice(0, 6) + "…" + e.to.slice(-4))}</code>` : ""}</td>` +
     `<td class="n">${e.usdt === "0" ? "" : esc(fromUnits(BigInt(e.usdt), 6)) + " USDT"}</td><td class="n">${esc(got)}</td>` +
     `<td>${esc(word[e.decision] ?? e.decision)}${e.reason ? ": " + esc(e.reason) : ""}</td><td>${tx}</td></tr>`;
 }).join("\n");
@@ -35,7 +35,7 @@ code{font:.85em ui-monospace,monospace;word-break:break-all}</style></head><body
 Freelancers are paid in their own stablecoin through Textile FX, from an Altana wallet under a capped session key.</p>
 <p>${n} entries. Hash chain verified when this page was built (${esc(new Date().toISOString().slice(0, 16).replace("T", " "))} UTC). Head: <code>${head}</code>.
 Re-check it yourself: download <a href="ledger.jsonl">ledger.jsonl</a> and run <code>npx tsx src/cli.ts ledger</code>.</p>
-<div class="wrap"><table><tr><th>#</th><th>UTC</th><th>Payout</th><th>Payee</th><th class="n">Spent</th><th class="n">Received</th><th>Decision</th><th>Tx</th></tr>
+<div class="wrap"><table><tr><th>#</th><th>UTC</th><th>Payout</th><th>Payee</th><th class="n">Amount</th><th class="n">Received</th><th>Decision</th><th>Tx</th></tr>
 ${rows}</table></div></main></body></html>`;
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);
