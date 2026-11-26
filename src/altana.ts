@@ -13,7 +13,7 @@ export const APP_CODE = process.env.ATTRIBUTION_CODE ?? "celo_6bce1fd61389"; // 
 
 export function client(testnet = false) {
   return createClient({ chains: [testnet ? CELO_SEPOLIA : CELO], appCode: APP_CODE,
-    agentIdentity: { name: "Payroll Tab", description: "Pays freelancers in their own stablecoin, under a payout policy.", endpoint: "https://github.com/swiftbotlabs/payroll-tab-celo" } } as any);
+    agentIdentity: { name: "Payroll Tab", description: "Pays freelancers in their own stablecoin, under a payout policy.", endpoint: "https://github.com/swiftbotlabs/payroll-tab-celo" } });
 }
 
 /** The exact session the owner grants: nothing else is callable, nothing beyond `dailyUsdt` can leave per day. */
@@ -26,13 +26,12 @@ export function sessionPermissions(dailyUsdt: bigint) {
 }
 
 /** Owner step (admin key, run once): create/load the wallet and grant a session key. Returns what the agent needs. */
-export async function grant(adminKey: Hex, dailyUsdt: bigint, hours: number, testnet = false) {
-  const c = client(testnet);
+export async function grant(adminKey: Hex, dailyUsdt: bigint, hours: number, testnet = false, c: Pick<ReturnType<typeof client>, "createWallet" | "grantSession"> = client(testnet)) {
   const admin = signerFromPrivateKey(adminKey);
-  const { wallet } = (await c.createWallet({ signer: admin })) as any;
+  const wallet = await c.createWallet({ signer: admin });
   const sessionKey = ("0x" + randomBytes(32).toString("hex")) as Hex;
-  const res: any = await c.grantSession({ wallet, signer: admin, permissions: sessionPermissions(dailyUsdt),
-    expiry: Math.floor(Date.now() / 1000) + hours * 3600, sessionSigner: signerFromPrivateKey(sessionKey) } as any);
+  const res = await c.grantSession({ wallet, signer: admin, permissions: sessionPermissions(dailyUsdt),
+    expiry: Math.floor(Date.now() / 1000) + hours * 3600, sessionSigner: signerFromPrivateKey(sessionKey) });
   return { wallet: wallet.address as Address, sessionKey, session: serializeSession(res), tx: res.transactionHash as Hex };
 }
 

@@ -22,7 +22,7 @@ if (cmd === "grant") {
 } else if (cmd === "revoke") {
   const c = client(testnet);
   const signer = signerFromPrivateKey(admin);
-  const { wallet } = (await c.createWallet({ signer })) as any;
+  const wallet = await c.createWallet({ signer });
   const stored = JSON.parse(readFileSync("session.json", "utf8"));
   const r: any = await c.revokeSession({ wallet, signer, session: stored.publicKey });
   console.log(JSON.stringify({ revoked: stored.publicKey.slice(0, 18) + "…", tx: r.transactionHash }, null, 1));
