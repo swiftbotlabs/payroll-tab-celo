@@ -72,7 +72,7 @@ Limits are yours: per-payout cap, daily cap and payee list in the agent; a USDT 
 
 - Payroll Tab is non-custodial software you run yourself. Your funds stay in your own Altana smart wallet; we never hold them.
 - It moves stablecoins between wallets on Celo and never touches fiat. A payee paid in cNGN can cash out to naira on their own
-  through the Textile app's Withdraw NGN screen (offers from third-party providers such as Noblocks and Onstacks, about ₦0.9998 per
+  through the Textile app's Withdraw NGN screen (the app only: Textile's Ramp API has no Celo naira liquidity) (offers from third-party providers such as Noblocks and Onstacks, about ₦0.9998 per
   cNGN as shown in the app on 26 Nov); we do not operate, integrate or vouch for that step.
 - It does no KYC, AML screening or sanctions screening of payees. If you pay people in a regulated context, you remain responsible
   for those checks. Sanctions screening of payee addresses is a planned addition, not a feature today.
