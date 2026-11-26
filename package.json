@@ -1,0 +1,26 @@
+{
+  "name": "payroll-tab-celo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pay freelancers in their own stablecoin from an Altana agent wallet, under a session key and a payout policy.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "payout": "tsx src/cli.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "viem": "^2.58.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
