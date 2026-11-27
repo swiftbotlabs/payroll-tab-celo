@@ -1,0 +1,8 @@
+{
+  "chainId": 11142220,
+  "rpc": "https://forno.celo-sepolia.celo-testnet.org",
+  "registry": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "agentId": "1109",
+  "tx": "0x89831e762bbe3917d81164e7199a6be21b8514127e93b91a94531fc2a55f3863",
+  "explorer": "https://celo-sepolia.blockscout.com"
+}

@@ -18,7 +18,8 @@ the agent's ERC-8004 record live from Celo.
 
 ## Agent identity (ERC-8004)
 <!-- AGENT:BEGIN -->
-Registration from the agent wallet is the next step (`scripts/register-8004.ts`); the agent ID and the registry tx go here once it is on chain.
+**Agent ID 1109** in the ERC-8004 identity registry on Celo Sepolia (testnet) (`0x8004A818BFB912233c491871b3d84c89A494BD9e`), owned by the agent wallet `0xF5C4354f104ef634de2F9fd02F8C51B9927911de` (ownerOf 1109); record name "Payroll Tab", service endpoint = this repo.
+Registration tx: https://celo-sepolia.blockscout.com/tx/0x89831e762bbe3917d81164e7199a6be21b8514127e93b91a94531fc2a55f3863 . The playground reads the record live from the registry: https://apps.swiftbotlab.workers.dev/payroll-tab/
 <!-- AGENT:END -->
 
 ## Two layers of limits
