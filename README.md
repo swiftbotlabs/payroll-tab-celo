@@ -11,6 +11,16 @@ A client pays in USDT. The agent converts on [Textile FX](https://fx-docs.textil
 stablecoin they live in (cNGN, wBRL, wARS, wMXN, wCOP, IDRX), in one transaction. It acts from a non-custodial
 [Altana](https://docs.altana.network) smart wallet under a session key the owner grants, so its limits hold on chain, not just in our code.
 
+**Try it live (no wallet, nothing moves):** https://apps.swiftbotlab.workers.dev/payroll-tab/ runs the agent's real payout policy
+(`src/policy.ts`) in your browser on a sample tab: a payout inside the limits, one over the per-payout limit held for the owner, a changed
+payee address held for 24 hours, an unknown payee refused, a freeze, and the hash-chained ledger breaking when a line is edited. It also reads
+the agent's ERC-8004 record live from Celo.
+
+## Agent identity (ERC-8004)
+<!-- AGENT:BEGIN -->
+Registration from the agent wallet is the next step (`scripts/register-8004.ts`); the agent ID and the registry tx go here once it is on chain.
+<!-- AGENT:END -->
+
 ## Two layers of limits
 
 | On chain (Altana session key) | In the agent (payout policy) |

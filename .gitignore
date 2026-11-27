@@ -1,6 +1,7 @@
-node_modules/
-.env
 *.local.json
+.env
 ledger/
+node_modules/
+out/
 session.json
 session.key
